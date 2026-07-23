@@ -1,0 +1,4 @@
+﻿conversion_id,unit_name,unit_symbol,to_hectare_factor
+1,Hectare,ha,1.0
+2,Acre,acre,0.40468564224
+3,Square Meter,m²,0.0001

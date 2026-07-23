@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriTech Soil Analyzer | AI Based Soil Nutrient Analysis</title>
+<meta name="description" content="AI-powered soil nutrient analysis and fertilizer recommendation system for farmers.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header data-navbar></header>
+
+<main>
+  <!-- ---------------- Hero ---------------- -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="assets/hero-field.svg" alt="">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-inner">
+        <span class="badge badge-white animate-fade-in" id="heroBadge"></span>
+        <h1 class="hero-title animate-fade-up" data-i18n="landingHeroTitle"></h1>
+        <p class="hero-sub animate-fade-up d1" data-i18n="landingHeroSubtitle"></p>
+        <div class="hero-actions animate-fade-up d2">
+          <a class="btn btn-white btn-lg" id="ctaPrimary" href="signup.html">
+            <span data-i18n="landingCtaPrimary"></span>
+            <span id="ctaArrow"></span>
+          </a>
+          <a class="btn btn-outline-white btn-lg" id="ctaLogin" href="login.html" data-i18n="login"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- Stats ---------------- -->
+  <section class="stats-band">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="animate-fade-up">
+          <div class="stat-value" data-i18n="landingStat1"></div>
+          <div class="stat-label" data-i18n="landingStat1Label"></div>
+        </div>
+        <div class="animate-fade-up d1">
+          <div class="stat-value" data-i18n="landingStat2"></div>
+          <div class="stat-label" data-i18n="landingStat2Label"></div>
+        </div>
+        <div class="animate-fade-up d2">
+          <div class="stat-value" data-i18n="landingStat3"></div>
+          <div class="stat-label" data-i18n="landingStat3Label"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- Features ---------------- -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-4" id="featureGrid"></div>
+    </div>
+  </section>
+
+  <!-- ---------------- How it works ---------------- -->
+  <section class="howto section">
+    <div class="container">
+      <div class="howto-grid">
+        <div>
+          <h2 class="page-title" data-i18n="landingHowItWorks"></h2>
+          <div class="mt-8" id="stepsList" style="display:flex;flex-direction:column;gap:1.5rem"></div>
+        </div>
+        <div class="howto-img">
+          <img src="assets/field.svg" alt="Farmer working in a field">
+          <div class="howto-caption">
+            <span id="captionIcon" style="color:var(--primary-600)"></span>
+            <div>
+              <div style="font-family:var(--font-display);font-weight:700" data-i18n="landingCaptionTitle"></div>
+              <div class="small muted" data-i18n="landingCaptionSub"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- CTA ---------------- -->
+  <section class="section">
+    <div class="container-md">
+      <div class="cta-panel">
+        <h2 data-i18n="landingCtaPrimary"></h2>
+        <p data-i18n="landingHeroSubtitle"></p>
+        <div class="mt-8 flex justify-center">
+          <a class="btn btn-white btn-lg" id="ctaBottom" href="signup.html">
+            <span id="ctaBottomText" data-i18n="landingCtaSecondary"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-footer></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  function paint() {
+    var authed = Api.auth.isAuthenticated();
+
+    document.getElementById('heroBadge').innerHTML =
+      UI.icon('leaf', 16) + '<span>' + UI.escapeHtml(I18n.t('heroBadge')) + '</span>';
+    document.getElementById('ctaArrow').innerHTML = UI.icon('arrowRight', 20);
+    document.getElementById('captionIcon').innerHTML = UI.icon('barChart', 24);
+
+    // Signed-in visitors go straight to the analysis form.
+    var primary = document.getElementById('ctaPrimary');
+    primary.setAttribute('href', authed ? 'analysis.html' : 'signup.html');
+    document.getElementById('ctaLogin').classList.toggle('hidden', authed);
+
+    var bottom = document.getElementById('ctaBottom');
+    bottom.setAttribute('href', authed ? 'analysis.html' : 'signup.html');
+    document.getElementById('ctaBottomText').textContent =
+      authed ? I18n.t('analyze') : I18n.t('landingCtaSecondary');
+
+    var features = [
+      ['flask', 'landingFeature1Title', 'landingFeature1Desc'],
+      ['sprout', 'landingFeature2Title', 'landingFeature2Desc'],
+      ['history', 'landingFeature3Title', 'landingFeature3Desc'],
+      ['printer', 'landingFeature4Title', 'landingFeature4Desc']
+    ];
+    document.getElementById('featureGrid').innerHTML = features.map(function (f, i) {
+      return '<div class="feature-card animate-fade-up d' + (i || '') + '">' +
+        '<span class="feature-icon">' + UI.icon(f[0], 24) + '</span>' +
+        '<h3 class="feature-title">' + UI.escapeHtml(I18n.t(f[1])) + '</h3>' +
+        '<p class="feature-desc">' + UI.escapeHtml(I18n.t(f[2])) + '</p></div>';
+    }).join('');
+
+    var steps = [
+      ['1', 'landingStep1', 'landingStep1Desc'],
+      ['2', 'landingStep2', 'landingStep2Desc'],
+      ['3', 'landingStep3', 'landingStep3Desc']
+    ];
+    document.getElementById('stepsList').innerHTML = steps.map(function (s, i) {
+      return '<div class="step-row animate-fade-up d' + (i || '') + '">' +
+        '<span class="step-num">' + s[0] + '</span><div>' +
+        '<h3 style="font-family:var(--font-display);font-size:1.125rem;font-weight:700">' +
+        UI.escapeHtml(I18n.t(s[1])) + '</h3>' +
+        '<p class="mt-2 small" style="color:var(--neutral-600);line-height:1.6">' +
+        UI.escapeHtml(I18n.t(s[2])) + '</p></div></div>';
+    }).join('');
+  }
+
+  UI.initPage('home');
+  paint();
+  document.addEventListener('page:relabel', paint);
+})();
+</script>
+</body>
+</html>

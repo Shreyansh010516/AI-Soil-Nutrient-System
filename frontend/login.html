@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In | AgriTech Soil Analyzer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card-wrap animate-scale-in">
+    <div class="auth-card">
+      <div class="auth-head">
+        <span class="auth-mark" id="authMark"></span>
+        <h1 class="auth-title" data-i18n="loginTitle"></h1>
+        <p class="auth-sub" data-i18n="loginSubtitle"></p>
+      </div>
+
+      <form class="auth-form" id="loginForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="email" data-i18n="email"></label>
+          <input class="input" type="email" id="email" name="email"
+                 autocomplete="email" placeholder="farmer@example.com" required>
+          <p class="field-error" data-error-for="email"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="password" data-i18n="password"></label>
+          <input class="input" type="password" id="password" name="password"
+                 autocomplete="current-password" placeholder="••••••••" required>
+          <p class="field-error" data-error-for="password"></p>
+        </div>
+
+        <div class="alert alert-error hidden" id="formAlert"></div>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="submitBtn">
+          <span id="submitIcon"></span>
+          <span data-i18n="loginBtn"></span>
+        </button>
+      </form>
+
+      <p class="auth-foot">
+        <span data-i18n="noAccount"></span>
+        <a href="signup.html" data-i18n="signup"></a>
+      </p>
+    </div>
+
+    <p class="auth-back"><a href="index.html">&larr; <span data-i18n="home"></span></a></p>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  I18n.apply();
+  document.getElementById('authMark').innerHTML = UI.icon('leaf', 28);
+  document.getElementById('submitIcon').innerHTML = UI.icon('login', 20);
+
+  var form = document.getElementById('loginForm');
+  var alertBox = document.getElementById('formAlert');
+  var submitBtn = document.getElementById('submitBtn');
+
+  // Already signed in? Skip straight to the form.
+  if (Api.auth.isAuthenticated()) {
+    window.location.replace('analysis.html');
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('expired')) {
+    showAlert(I18n.t('sessionExpired'));
+  }
+
+  function showAlert(message) {
+    alertBox.textContent = message;
+    alertBox.classList.remove('hidden');
+  }
+  function clearAlert() {
+    alertBox.textContent = '';
+    alertBox.classList.add('hidden');
+  }
+  function setFieldError(name, message) {
+    var el = document.querySelector('[data-error-for="' + name + '"]');
+    if (el) el.textContent = message || '';
+    var input = document.getElementById(name);
+    if (input) input.classList.toggle('is-error', !!message);
+  }
+  function setLoading(on) {
+    submitBtn.disabled = on;
+    document.getElementById('submitIcon').innerHTML =
+      on ? '<span class="spinner"></span>' : UI.icon('login', 20);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    clearAlert();
+    setFieldError('email', '');
+    setFieldError('password', '');
+
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    var ok = true;
+
+    if (!email) { setFieldError('email', I18n.t('valRequired')); ok = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setFieldError('email', I18n.t('invalidEmail')); ok = false;
+    }
+    if (!password) { setFieldError('password', I18n.t('valRequired')); ok = false; }
+    if (!ok) return;
+
+    setLoading(true);
+    Api.login(email, password).then(function () {
+      UI.toast(I18n.t('loginSuccess'), 'success');
+      var next = params.get('next');
+      var safe = next && /^[a-z0-9_\-]+\.html$/i.test(next) ? next : 'analysis.html';
+      window.location.replace(safe);
+    }).catch(function (err) {
+      setLoading(false);
+      showAlert(err.message || I18n.t('errGeneric'));
+    });
+  });
+
+  document.addEventListener('languagechange', function () { I18n.apply(); });
+})();
+</script>
+</body>
+</html>

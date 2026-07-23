@@ -1,0 +1,82 @@
+dose_id,crop_name,fertilizer_name,dose_min_kg_ha,dose_max_kg_ha,unit
+1,Arhar,Urea,1,1,kg/ha
+2,Arhar,DAP,109,109,kg/ha
+3,Arhar,MOP,33,33,kg/ha
+4,Bajra,Urea,140,140,kg/ha
+5,Bajra,DAP,87,87,kg/ha
+6,Bajra,MOP,67,67,kg/ha
+7,Barley,Urea,105,105,kg/ha
+8,Barley,DAP,65,65,kg/ha
+9,Barley,MOP,33,33,kg/ha
+10,Coriander,Urea,105,105,kg/ha
+11,Coriander,DAP,65,65,kg/ha
+12,Coriander,MOP,50,50,kg/ha
+13,Cotton,Urea,210,210,kg/ha
+14,Cotton,DAP,130,130,kg/ha
+15,Cotton,MOP,100,100,kg/ha
+16,Dry Chillies,Urea,210,210,kg/ha
+17,Dry Chillies,DAP,130,130,kg/ha
+18,Dry Chillies,MOP,100,100,kg/ha
+19,Garlic,Urea,175,175,kg/ha
+20,Garlic,DAP,109,109,kg/ha
+21,Garlic,MOP,83,83,kg/ha
+22,Ginger,Urea,121,121,kg/ha
+23,Ginger,DAP,109,109,kg/ha
+24,Ginger,MOP,83,83,kg/ha
+25,Gram,Urea,9,9,kg/ha
+26,Gram,DAP,87,87,kg/ha
+27,Gram,MOP,33,33,kg/ha
+28,Groundnut,Urea,12,12,kg/ha
+29,Groundnut,DAP,109,109,kg/ha
+30,Groundnut,MOP,42,42,kg/ha
+31,Jowar,Urea,140,140,kg/ha
+32,Jowar,DAP,87,87,kg/ha
+33,Jowar,MOP,67,67,kg/ha
+34,Linseed,Urea,70,70,kg/ha
+35,Linseed,DAP,43,43,kg/ha
+36,Linseed,MOP,33,33,kg/ha
+37,Maize (Grain),Urea,210,210,kg/ha
+38,Maize (Grain),DAP,130,130,kg/ha
+39,Maize (Grain),MOP,100,100,kg/ha
+40,Maize (Fodder),Urea,140,140,kg/ha
+41,Maize (Fodder),DAP,87,87,kg/ha
+42,Maize (Fodder),MOP,33,33,kg/ha
+43,Masoor,Urea,9,9,kg/ha
+44,Masoor,DAP,87,87,kg/ha
+45,Masoor,MOP,33,33,kg/ha
+46,Moong,Urea,9,9,kg/ha
+47,Moong,DAP,87,87,kg/ha
+48,Moong,MOP,33,33,kg/ha
+49,Onion,Urea,175,175,kg/ha
+50,Onion,DAP,109,109,kg/ha
+51,Onion,MOP,83,83,kg/ha
+52,Peas & Beans,Urea,9,9,kg/ha
+53,Peas & Beans,DAP,87,87,kg/ha
+54,Peas & Beans,MOP,33,33,kg/ha
+55,Potato,Urea,241,241,kg/ha
+56,Potato,DAP,217,217,kg/ha
+57,Potato,MOP,167,167,kg/ha
+58,Ragi,Urea,105,105,kg/ha
+59,Ragi,DAP,65,65,kg/ha
+60,Ragi,MOP,50,50,kg/ha
+61,Rice,Urea,210,210,kg/ha
+62,Rice,DAP,130,130,kg/ha
+63,Rice,MOP,100,100,kg/ha
+64,Safflower,Urea,53,53,kg/ha
+65,Safflower,DAP,87,87,kg/ha
+66,Safflower,MOP,33,33,kg/ha
+67,Sugarcane,Urea,458,458,kg/ha
+68,Sugarcane,DAP,217,217,kg/ha
+69,Sugarcane,MOP,167,167,kg/ha
+70,Sunflower,Urea,79,79,kg/ha
+71,Sunflower,DAP,130,130,kg/ha
+72,Sunflower,MOP,67,67,kg/ha
+73,Turmeric,Urea,210,210,kg/ha
+74,Turmeric,DAP,130,130,kg/ha
+75,Turmeric,MOP,100,100,kg/ha
+76,Urad,Urea,9,9,kg/ha
+77,Urad,DAP,87,87,kg/ha
+78,Urad,MOP,33,33,kg/ha
+79,Wheat,Urea,210,210,kg/ha
+80,Wheat,DAP,130,130,kg/ha
+81,Wheat,MOP,67,67,kg/ha

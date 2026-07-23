@@ -1,0 +1,23 @@
+id,ml_output,output_type
+1,Urea,Physical Fertilizer
+2,DAP,Physical Fertilizer
+3,MOP,Physical Fertilizer
+4,SSP,Physical Fertilizer
+5,15-15-15,Physical Fertilizer
+6,20-10-10,Physical Fertilizer
+7,20-10-20,Physical Fertilizer
+8,20-15-15,Physical Fertilizer
+9,20-20-20,Physical Fertilizer
+10,20-30-20,Physical Fertilizer
+11,20-40-20,Physical Fertilizer
+12,25-10-15,Physical Fertilizer
+13,30-10-20,Physical Fertilizer
+14,30-15-15,Physical Fertilizer
+15,30-20-20,Physical Fertilizer
+16,40-20-20,Physical Fertilizer
+17,40-30-40,Physical Fertilizer
+18,0-20-20,Physical Fertilizer
+19,0-40-40,Physical Fertilizer
+20,60-40-60,Nutrient Dose
+21,100-50-50,Nutrient Dose
+22,120-60-60,Nutrient Dose

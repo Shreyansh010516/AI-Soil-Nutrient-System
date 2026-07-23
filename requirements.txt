@@ -1,0 +1,41 @@
+# ==========================================================
+# AI Based Soil Nutrient Analysis and Fertilizer
+# Recommendation System - Python dependencies
+# ==========================================================
+#
+#   pip install -r requirements.txt
+#
+# Python 3.10 or newer is required (3.11/3.12 recommended).
+# ----------------------------------------------------------
+
+# ---------- Web framework ----------
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# ---------- Validation ----------
+pydantic==2.10.4
+# EmailStr in schemas.py needs this; FastAPI does not pull it in.
+email-validator==2.2.0
+
+# ---------- Database ----------
+mysql-connector-python==9.1.0
+
+# ---------- Security ----------
+bcrypt==4.2.1
+PyJWT==2.10.1
+
+# ---------- Configuration ----------
+python-dotenv==1.0.1
+
+# ---------- Machine learning ----------
+# scikit-learn MUST stay on the 1.6.x line: the supplied
+# rf_tuned_v1.joblib and the three label encoders were pickled
+# with 1.6.1. Loading them under a different minor version
+# raises InconsistentVersionWarning and is not guaranteed safe.
+scikit-learn==1.6.1
+catboost==1.2.7
+joblib==1.4.2
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1

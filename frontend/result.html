@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recommendation Result | AgriTech Soil Analyzer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header data-navbar></header>
+
+<main>
+  <div class="container-md section">
+
+    <!-- ============ Action bar (never printed) ============ -->
+    <div class="flex flex-wrap items-center justify-between gap-3 no-print animate-fade-up" id="actionBar">
+      <button class="btn btn-ghost" id="backBtn">
+        <span id="backIcon"></span><span data-i18n="backToForm"></span>
+      </button>
+      <div class="result-actions">
+        <button class="btn btn-outline" id="saveBtn">
+          <span id="saveIcon"></span><span data-i18n="save"></span>
+        </button>
+        <button class="btn btn-outline" id="printBtn">
+          <span id="printIcon"></span><span data-i18n="print"></span>
+        </button>
+        <button class="btn btn-primary" id="newBtn">
+          <span id="newIcon"></span><span data-i18n="newAnalysis"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="alert alert-error hidden mt-6 no-print" id="errorBox"></div>
+
+    <!-- ============ Loading skeleton ============ -->
+    <div class="card mt-6" id="loadingCard">
+      <div class="skeleton" style="height:2rem;width:60%"></div>
+      <div class="skeleton mt-4" style="height:6rem"></div>
+      <div class="skeleton mt-4" style="height:9rem"></div>
+    </div>
+
+    <!-- ============ Printable report ============ -->
+    <div class="card mt-6 hidden" id="reportCard">
+
+      <div class="result-head">
+        <div class="result-brand">
+          <span class="result-mark" id="reportMark"></span>
+          <div>
+            <div class="result-title" data-i18n="resultReportTitle"></div>
+            <div class="result-date" id="reportDate"></div>
+          </div>
+        </div>
+        <span class="badge" id="reportBadge"></span>
+      </div>
+
+      <!-- Analysis summary -->
+      <div class="summary-panel" id="summaryPanel"></div>
+
+      <!-- Farmer inputs (useful on a printed report) -->
+      <h2 class="section-title mt-8" data-i18n="inputSummary"></h2>
+      <div class="summary-panel" id="inputPanel" style="margin-top:.75rem"></div>
+
+      <!-- Nutrient analysis -->
+      <h2 class="section-title mt-8" data-i18n="resultNutrientAnalysis"></h2>
+      <div class="mt-4" id="nutrientList"></div>
+
+      <div class="print-footer">
+        <span data-i18n="poweredBy"></span> &middot;
+        <span data-i18n="printGenerated"></span> <span id="printDate"></span>
+      </div>
+    </div>
+
+    <div class="mt-8 flex justify-center no-print">
+      <button class="btn btn-secondary btn-lg" id="newBtnBottom">
+        <span id="newIcon2"></span><span data-i18n="newAnalysis"></span>
+      </button>
+    </div>
+  </div>
+</main>
+
+<footer data-footer></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/result.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soil Analysis | AgriTech Soil Analyzer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header data-navbar></header>
+
+<main>
+  <div class="container-narrow section">
+
+    <div class="form-section-head animate-fade-up">
+      <span class="badge" id="pageBadge"></span>
+      <h1 class="page-title mt-4" data-i18n="soilInputTitle"></h1>
+      <p class="page-subtitle" data-i18n="soilInputSubtitle"></p>
+    </div>
+
+    <div class="alert alert-error hidden mt-6" id="optionsAlert"></div>
+
+    <form class="card mt-8 animate-fade-up d1" id="analysisForm" novalidate>
+
+      <!-- ============ Crop & Soil ============ -->
+      <div class="divider-label"><span data-i18n="sectionCropSoil"></span></div>
+
+      <div class="grid grid-2">
+        <div class="field">
+          <label class="field-label" for="cropCombo">
+            <span data-i18n="cropType"></span> <span class="req">*</span>
+          </label>
+          <div data-combo="cropCombo" id="cropComboRoot"></div>
+          <p class="field-error" data-error-for="crop_type"></p>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="soilCombo">
+            <span data-i18n="soilType"></span> <span class="req">*</span>
+          </label>
+          <div data-combo="soilCombo" id="soilComboRoot"></div>
+          <p class="field-error" data-error-for="soil_type"></p>
+        </div>
+      </div>
+
+      <!-- ============ Soil nutrients ============ -->
+      <div class="divider-label"><span data-i18n="sectionNutrients"></span></div>
+
+      <div class="grid grid-3">
+        <div class="field">
+          <label class="field-label" for="nitrogen">
+            <span data-i18n="nitrogen"></span> <span class="req">*</span>
+          </label>
+          <input class="input" type="number" id="nitrogen" name="nitrogen"
+                 inputmode="decimal" step="any" min="0" max="600" placeholder="120" required>
+          <p class="field-error" data-error-for="nitrogen"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="phosphorus">
+            <span data-i18n="phosphorus"></span> <span class="req">*</span>
+          </label>
+          <input class="input" type="number" id="phosphorus" name="phosphorus"
+                 inputmode="decimal" step="any" min="0" max="600" placeholder="60" required>
+          <p class="field-error" data-error-for="phosphorus"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="potassium">
+            <span data-i18n="potassium"></span> <span class="req">*</span>
+          </label>
+          <input class="input" type="number" id="potassium" name="potassium"
+                 inputmode="decimal" step="any" min="0" max="600" placeholder="60" required>
+          <p class="field-error" data-error-for="potassium"></p>
+        </div>
+      </div>
+
+      <!-- ============ Field conditions ============ -->
+      <div class="divider-label"><span data-i18n="sectionConditions"></span></div>
+
+      <div class="grid grid-3">
+        <div class="field">
+          <label class="field-label" for="temperature">
+            <span data-i18n="temperature"></span> <span class="req">*</span>
+          </label>
+          <input class="input" type="number" id="temperature" name="temperature"
+                 inputmode="decimal" step="any" min="0" max="50" placeholder="26" required>
+          <p class="field-error" data-error-for="temperature"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="humidity">
+            <span data-i18n="humidity"></span> <span class="req">*</span>
+          </label>
+          <input class="input" type="number" id="humidity" name="humidity"
+                 inputmode="decimal" step="any" min="0" max="90" placeholder="60" required>
+          <p class="field-error" data-error-for="humidity"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="soil_moisture">
+            <span data-i18n="soilMoisture"></span> <span class="req">*</span>
+          </label>
+          <input class="input" type="number" id="soil_moisture" name="soil_moisture"
+                 inputmode="decimal" step="any" min="0" max="90" placeholder="40" required>
+          <p class="field-error" data-error-for="soil_moisture"></p>
+        </div>
+      </div>
+
+      <!-- ============ Land ============ -->
+      <div class="divider-label"><span data-i18n="sectionLand"></span></div>
+
+      <div class="grid grid-2">
+        <div class="field">
+          <label class="field-label" for="land_size">
+            <span data-i18n="landSize"></span> <span class="req">*</span>
+          </label>
+          <input class="input" type="number" id="land_size" name="land_size"
+                 inputmode="decimal" step="any" min="0" placeholder="1.5" required>
+          <p class="field-error" data-error-for="land_size"></p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="land_unit">
+            <span data-i18n="landUnit"></span> <span class="req">*</span>
+          </label>
+          <select class="select-native" id="land_unit" name="land_unit" required></select>
+          <p class="field-error" data-error-for="land_unit"></p>
+        </div>
+      </div>
+
+      <div class="alert alert-error hidden mt-6" id="formAlert"></div>
+
+      <div class="mt-8 flex flex-wrap gap-3 justify-between">
+        <button class="btn btn-ghost" type="button" id="resetBtn">
+          <span id="resetIcon"></span><span data-i18n="reset"></span>
+        </button>
+        <button class="btn btn-secondary btn-lg" type="submit" id="analyzeBtn">
+          <span id="analyzeIcon"></span><span data-i18n="analyzeBtn"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ============ Analysing overlay ============ -->
+  <div class="loading-screen hidden" id="analyzingOverlay">
+    <div class="loading-inner">
+      <div class="loading-orb">
+        <span class="ring1"></span><span class="ring2"></span>
+        <span class="core" id="orbIcon"></span>
+      </div>
+      <h1 class="page-title mt-8" data-i18n="analyzingTitle"></h1>
+      <div class="steps" id="stepList"></div>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+  </div>
+</main>
+
+<footer data-footer></footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/analysis.js"></script>
+</body>
+</html>
